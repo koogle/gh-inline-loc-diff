@@ -15,6 +15,11 @@
   </style>
 </head>
 <body>
+  <fieldset id="access" hidden>
+    <legend>Site access</legend>
+    <p>The extension needs access to github.com to read line counts (Firefox lets you withhold it).</p>
+    <button type="button" id="grant">Grant access to GitHub</button>
+  </fieldset>
   <fieldset>
     <legend>Display</legend>
     <label><input type="checkbox" id="badges"> Show +/− counts in the file tree</label>
@@ -39,7 +44,7 @@
     <input type="password" id="token" placeholder="github_pat_… or ghp_…" autocomplete="off">
     <small>By default the extension reads the <code>.diff</code> of the page using your github.com session.
       A token (read-only “Pull requests” + “Contents” is enough) switches to the REST API, which helps with very large diffs.
-      It is stored in Chrome sync storage and only sent to api.github.com.</small>
+      It is stored in your browser's sync storage and only sent to api.github.com.</small>
   </fieldset>
   <div id="status"></div>
   <script src="options.js"></script>

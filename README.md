@@ -1,6 +1,6 @@
 # GitHub Inline LOC Diff
 
-A Chrome extension (Manifest V3) for GitHub's diff views (pull request **Files changed**, single commits, and compare pages). It adds:
+A Chrome and Firefox extension (Manifest V3) for GitHub's diff views (pull request **Files changed**, single commits, and compare pages). It adds:
 
 - **Inline line counts in the file-tree sidebar**: every file shows `+added −deleted`. Every folder shows the total for everything under it, so you can see where the change went without expanding folders.
 - **A heatmap in the sidebar**: rows are tinted from pale yellow to deep red by churn (additions + deletions), so the hottest parts of the change stand out. Files and folders are scaled separately.
@@ -14,11 +14,20 @@ A Chrome extension (Manifest V3) for GitHub's diff views (pull request **Files c
 3. Click **Load unpacked** and select the repository folder (the one that contains `manifest.json`).
 4. Open any pull request's *Files changed* tab.
 
+### Firefox (121+)
+
+1. Open `about:debugging#/runtime/this-firefox` and click **Load Temporary Add-on…**.
+2. Select `manifest.json` in the repository folder.
+3. If the options page opens with **Grant access to GitHub**, click it. Firefox lets you withhold MV3 site access, and the extension does nothing on github.com without it.
+4. Open any pull request's *Files changed* tab.
+
+Temporary add-ons are removed when Firefox restarts. Alternatively, `npm run run:firefox` launches a fresh Firefox profile with the extension loaded, and `npm run lint:firefox` validates it with Mozilla's `web-ext lint`.
+
 To change settings, click the toolbar icon. The options are badges on/off, heatmap on/off, tint vs. bar style, log vs. linear scale, the floating button, and an optional token.
 
 ## How it gets the numbers
 
-GitHub's file tree doesn't contain line counts, so the extension fetches them itself through the service worker:
+GitHub's file tree doesn't contain line counts, so the extension fetches them itself through the background script (a service worker in Chrome, an event page in Firefox):
 
 1. **Default:** `https://github.com/<owner>/<repo>/pull/<n>.diff` (or `commit/<sha>.diff`, `compare/<range>.diff`) with your normal github.com session, parsed locally. No token needed, and it works for private repos you can see.
 2. **With a token** set in the options, or as a fallback: the REST API (`pulls/<n>/files`, paginated up to 3000 files). This is useful when GitHub refuses to render a very large `.diff`.

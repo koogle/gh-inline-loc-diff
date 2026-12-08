@@ -16,6 +16,17 @@ chrome.storage.sync.get(DEFAULTS, (s) => {
   }
 });
 
+// Firefox treats MV3 host permissions as optional: offer to grant them if missing.
+const ORIGINS = { origins: chrome.runtime.getManifest().host_permissions };
+function checkAccess() {
+  if (!chrome.permissions) return;
+  chrome.permissions.contains(ORIGINS, (ok) => { $('access').hidden = !!ok; });
+}
+$('grant').addEventListener('click', () => {
+  chrome.permissions.request(ORIGINS, (ok) => { flash(ok ? 'Access granted, reload GitHub' : 'Access not granted'); checkAccess(); });
+});
+checkAccess();
+
 for (const k of Object.keys(DEFAULTS)) {
   const input = $(k);
   input.addEventListener('change', () => {

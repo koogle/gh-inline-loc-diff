@@ -1,5 +1,9 @@
-/* Service worker: fetches per-file line stats for a PR / commit / compare view. */
-importScripts('diffstat.js');
+/*
+ * Background script: fetches per-file line stats for a PR / commit / compare view.
+ * Chrome runs this as a service worker (needs importScripts); Firefox runs it as an
+ * event page with diffstat.js already loaded via manifest "background.scripts".
+ */
+if (!self.LocDiff && typeof importScripts === 'function') importScripts('diffstat.js');
 
 const L = self.LocDiff;
 const CACHE_MS = 30 * 1000;
@@ -118,3 +122,10 @@ async function viaApi(info, token) {
 }
 
 chrome.action.onClicked.addListener(() => chrome.runtime.openOptionsPage());
+
+// Firefox may install without host access to github.com; send the user to the grant button.
+chrome.runtime.onInstalled.addListener(() => {
+  chrome.permissions.contains({ origins: chrome.runtime.getManifest().host_permissions }, (ok) => {
+    if (!ok) chrome.runtime.openOptionsPage();
+  });
+});

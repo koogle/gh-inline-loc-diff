@@ -2,10 +2,12 @@
   "name": "gh-inline-loc-diff",
   "version": "0.1.0",
   "private": true,
-  "description": "Chrome extension: inline +/- line counts and a churn heatmap for GitHub's diff file tree.",
+  "description": "Chrome/Firefox extension: inline +/- line counts and a churn heatmap for GitHub's diff file tree.",
   "scripts": {
     "test": "node --test tests/*.test.js",
     "test:e2e": "node tests/e2e.js",
+    "lint:firefox": "npx --yes web-ext lint --ignore-files 'tests/**' 'node_modules/**' '*.zip'",
+    "run:firefox": "npx --yes web-ext run --ignore-files 'tests/**' 'node_modules/**' '*.zip'",
     "zip": "rm -f gh-inline-loc-diff.zip && zip -r gh-inline-loc-diff.zip manifest.json src icons"
   },
   "license": "MIT"
