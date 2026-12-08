@@ -8,7 +8,9 @@
     "test:e2e": "node tests/e2e.js",
     "lint:firefox": "npx --yes web-ext lint --ignore-files 'tests/**' 'node_modules/**' '*.zip'",
     "run:firefox": "npx --yes web-ext run --ignore-files 'tests/**' 'node_modules/**' '*.zip'",
-    "zip": "rm -f gh-inline-loc-diff.zip && zip -r gh-inline-loc-diff.zip manifest.json src icons"
+    "zip": "rm -f gh-inline-loc-diff.zip && zip -r gh-inline-loc-diff.zip manifest.json src icons",
+    "build:firefox": "npx --yes web-ext build --overwrite-dest -a dist --ignore-files 'tests/**' 'node_modules/**' '*.zip' 'dist/**'",
+    "build": "npm run -s zip && npm run -s build:firefox"
   },
   "license": "MIT"
 }
